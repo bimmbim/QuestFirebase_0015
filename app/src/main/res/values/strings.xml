@@ -22,4 +22,13 @@
     <string name="yes">Ya</string>
     <string name="gagal_hapus">Gagal menghapus data</string>
     <string name="gagal_simpan">Gagal menyimpan data</string>
+    <string name="title_home">Home</string>
+    <string name="title_entry">Entry Siswa</string>
+    <string name="title_detail">Detail Siswa</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="saved">Disimpan berhasil</string>
+    <string name="updated">Diperbarui berhasil</string>
+    <string name="error_title">Error</string>
+    <string name="error_message">Terjadi kesalahan</string>
 </resources>
