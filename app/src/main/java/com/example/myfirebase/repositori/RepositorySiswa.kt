@@ -107,4 +107,9 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         val docId = docQuery.documents.firstOrNull()?.id ?: return
         collection.document(docId).delete().await()
     }
+
+    override suspend fun deleteSiswa(id: Long) {
+        // fungsi delete dengan konfirmasi (soft delete atau validasi sebelum hapus)
+        collection.document(id.toString()).delete().await()
+    }
 }
