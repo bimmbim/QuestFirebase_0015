@@ -64,4 +64,34 @@ object UtilHelper {
             }
         }
     }
+
+    /**
+     * Mengambil pesan error yang ramah pengguna dari exception
+     */
+    fun getUserFriendlyError(error: Throwable): String {
+        return when (error) {
+            is java.io.IOException -> "Kesalahan jaringan, coba lagi nanti"
+            is java.lang.NullPointerException -> "Data tidak ditemukan"
+            is java.lang.IllegalArgumentException -> "Input tidak valid: ${error.message}"
+            else -> "Terjadi kesalahan: ${error.message}"
+        }
+    }
+
+    /**
+     * Mengecek apakah exception adalah error koneksi jaringan
+     */
+    fun isNetworkError(error: Throwable): Boolean {
+        return error.message?.contains("connect") == true ||
+            error.message?.contains("timeout") == true ||
+            error is java.net.SocketException
+    }
+
+    /**
+     * Mengecek apakah exception adalah error Firebase/Firestore
+     */
+    fun isFirebaseError(error: Throwable): Boolean {
+        return error.message?.contains("firestore") == true ||
+            error.message?.contains("permission") == true ||
+            error.message?.contains("not found") == true
+    }
 }
