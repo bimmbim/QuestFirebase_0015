@@ -1,5 +1,5 @@
 # 1. Halaman Home
-<img width="400" height="800" alt="image" src="https://github.com/user-attachments/assets/c698c164-96e9-490a-bcec-e4de8b959260" />
+<img width="400" height="800" alt="image updated" src="https://github.com/user-attachments/assets/c698c164-96e9-490a-bcec-e4de8b959260" />
 
 ## 2. Tambah Siswa
 <img width="400" height="800" alt="Screenshot_20261217_172347" src="https://github.com/user-attachments/assets/9c733e3d-e81c-45ff-9d6e-938ae173682e" />
