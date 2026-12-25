@@ -41,4 +41,27 @@ object UtilHelper {
     fun getAlamatSiswa(siswa: Siswa): String {
         return siswa.alamat.isNotBlank() ? siswa.alamat : "-"
     }
+
+    /**
+     * Validasi formulir input siswa sebelum submit
+     * @param nama Nama siswa
+     * @param alamat Alamat siswa
+     * @param telpon Telepon siswa
+     * @return Pair(valid, errorMessage)
+     */
+    fun validateSiswaForm(nama: String, alamat: String, telpon: String): Pair<Boolean, String?> {
+        return with(nama, alamat, telpon) {
+            if (nama.isBlank()) {
+                false, "Nama wajib diisi"
+            } else if (alamat.isBlank()) {
+                false, "Alamat wajib diisi"
+            } else if (telpon.isBlank()) {
+                false, "Telepon wajib diisi"
+            } else if (telpon.length < 8) {
+                false, "Telepon minimal 8 digit"
+            } else {
+                true, null
+            }
+        }
+    }
 }
