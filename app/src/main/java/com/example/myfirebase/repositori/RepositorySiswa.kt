@@ -6,6 +6,7 @@ import kotlinx.coroutines.tasks.await
 
 interface RepositorySiswa {
     suspend fun getDataSiswa(): List<Siswa>
+    suspend fun getSiswa(): Siswa? // tambahan: ambil siswa pertama atau default
     suspend fun postDataSiswa(siswa: Siswa)
     suspend fun getSatuSiswa(id: Long): Siswa?
     suspend fun editSatuSiswa(id: Long, siswa: Siswa)
@@ -39,6 +40,23 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             "telpon" to siswa.telpon
         )
         docRef.set(data).await()
+    }
+
+    override suspend fun getSiswa(): Siswa? {
+        return try {
+            val query = collection.get().await()
+            query.documents.firstOrNull()?.let { doc ->
+                Siswa(
+                    id = doc.getLong("id")?.toLong() ?: 0,
+                    nama = doc.getString("nama") ?: "",
+                    alamat = doc.getString("alamat") ?: "",
+                    telpon = doc.getString("telpon") ?: ""
+                )
+            }
+        } catch (e: Exception) {
+            println("Gagal baca data siswa : ${e.message}")
+            null
+        }
     }
 
     override suspend fun getSatuSiswa(id: Long): Siswa? {
